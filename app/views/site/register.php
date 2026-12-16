@@ -3,7 +3,7 @@
 /** @var yii\web\View $this */
 /** @var yii\bootstrap5\ActiveForm $form */
 
-/** @var \app\models\RegisterForm $registerForm */
+/** @var \app\models\site\RegisterForm $registerForm */
 
 use yii\bootstrap5\ActiveForm;
 use yii\bootstrap5\Html;
@@ -75,6 +75,8 @@ $labelOptions = ['class' => 'form-label fw-semibold small'];
             ],
         ) ?>
     </div>
-
+    <div class="text-body-secondary text-center mt-3 small">
+        <?= Html::a(Yii::t('app',"Haven't you got the verification email?"), ['site/resend-verification-email']) ?>
+    </div>
     <?php ActiveForm::end(); ?>
 </div>
