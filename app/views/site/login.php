@@ -3,7 +3,7 @@
 /** @var yii\web\View $this */
 /** @var yii\bootstrap5\ActiveForm $form */
 
-/** @var app\models\LoginForm $model */
+/** @var \app\models\site\LoginForm $model */
 
 use yii\bootstrap5\ActiveForm;
 use yii\bootstrap5\Html;
@@ -64,6 +64,14 @@ $labelOptions = ['class' => 'form-label fw-semibold small'];
                                 'name' => 'login-button',
                             ],
                         ) ?>
+                    </div>
+
+                    <div class="text-body-secondary text-center mt-3 small">
+                        <p><?= Yii::t('app',"Forgot your password?") ?>
+                        <?= Html::a(Yii::t('app','Reset password'), ['site/request-password-reset']) ?></p>
+                        <p><?= Yii::t('app',"You don't have an account yet?") ?>
+                        <?= Html::a(Yii::t('app','Sign up'), ['site/register']) ?></p>
+
                     </div>
 
                     <?php ActiveForm::end(); ?>

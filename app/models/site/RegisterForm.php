@@ -1,8 +1,9 @@
 <?php
 
-namespace app\models;
+namespace app\models\site;
 
-use TheSeer\Tokenizer\Exception;
+use app\components\MailerHelper;
+use app\models\User;
 use Yii;
 use yii\base\Model;
 
@@ -12,6 +13,7 @@ class RegisterForm extends Model
     public ?string $email = null;
     public ?string $password = null;
     public ?string $password_confirm = null;
+    public ?User $user = null;
 
     public function attributeLabels()
     {
@@ -53,19 +55,27 @@ class RegisterForm extends Model
     {
         try
         {
-            $user = new User();
-            $user->username = $this->username;
-            $user->email = $this->email;
-            $user->password_hash = Yii::$app->getSecurity()->generatePasswordHash($this->password);
-            $user->status = User::ACTIVE_STATUS;
-            $user->auth_key = Yii::$app->getSecurity()->generateRandomString();
-            $user->save();
+            $this->user = new User();
+            $this->user->username = $this->username;
+            $this->user->email = $this->email;
+            $this->user->setPassword($this->password);
+            $this->user->generatePasswordResetToken();
+            $this->user->generateEmailVerificationToken();
+            $this->user->generateAuthKey();
+            $this->user->status = User::INACTIVE_STATUS;
+            $this->user->save();
         } catch (\yii\db\Exception|\yii\base\Exception $e)
         {
             Yii::error($e->getMessage(), __METHOD__);
             return false;
         }
         return true;
+    }
+
+    public function sendMail() : bool
+    {
+        $mailer = new MailerHelper();
+        return $mailer->registrationEmailVerfication($this->user);
     }
 
 }

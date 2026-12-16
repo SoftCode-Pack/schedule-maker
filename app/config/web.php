@@ -12,8 +12,13 @@ $config = [
             \yii\mail\MailerInterface::class => [
                 'class' => \yii\symfonymailer\Mailer::class,
                 // send all mails to a file by default.
-                'useFileTransport' => true,
+                'useFileTransport' => false,
                 'viewPath' => '@app/mail',
+                'htmlLayout' => 'layouts/html',
+                'textLayout' => 'layouts/text',
+                'transport' => [
+                    'dsn' => 'smtp://mailpit:1025',
+                ],
             ],
         ],
     ],

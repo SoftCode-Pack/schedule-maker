@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace app\tests\Unit\Models;
 
-use app\models\LoginForm;
+use app\models\site\LoginForm;
 use Yii;
 use yii\base\Security;
 
